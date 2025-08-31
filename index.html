@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Momento Digital Studios — Feelings Frozen in a Frame</title>
+  <meta name="description" content="QR-based digital disposable camera + MemoryVerse portal. Capture, co-create, and relive emotion-rich memories from events." />
+
+  <!-- Performance & SEO -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta property="og:title" content="Momento Digital Studios — Feelings Frozen in a Frame">
+  <meta property="og:description" content="QR-based digital disposable camera + MemoryVerse portal. Capture, co-create, and relive emotion-rich memories from events.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/poster.jpg">
+  <meta name="theme-color" content="#0c1116">
+
+  <!-- Optional: Google Fonts (remove if you prefer system fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#101722;
+      --muted:#9bb0c6;
+      --text:#eaf2fb;
+      --accent:#52e1c1;
+      --accent-2:#4ea2ff;
+      --ring: 0 0 0 3px color-mix(in oklab, var(--accent) 35%, transparent);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg, #0b0f14 0%, #0c1116 100%);color:var(--text);font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;line-height:1.6}
+    a{color:var(--accent-2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(8px);
+      background: color-mix(in oklab, #0c1116 80%, transparent);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.5px}
+    .brand img{height:36px;width:36px;object-fit:contain}
+    .nav a.btn{padding:10px 14px;border-radius:12px;background:var(--accent);color:#081115;font-weight:700;border:1px solid #2dc7a6;box-shadow:var(--shadow)}
+    .nav a.btn:hover{transform:translateY(-1px)}
+    .hero{
+      padding:72px 0 36px;
+      background:
+        radial-gradient(800px 400px at 10% -10%, rgba(82,225,193,.18), transparent 70%),
+        radial-gradient(800px 400px at 90% 10%, rgba(78,162,255,.18), transparent 70%);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .hero-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+    .title{font-size:clamp(34px, 5vw, 56px);line-height:1.05;margin:0 0 14px;font-weight:800}
+    .kicker{display:inline-block;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:rgba(82,225,193,.08);border:1px solid rgba(82,225,193,.35);padding:6px 10px;border-radius:999px;margin-bottom:14px}
+    .lead{font-size:1.125rem;color:var(--muted);max-width:60ch}
+    .card{
+      background:linear-gradient(180deg, #0f1520 0%, #0d141e 100%);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);box-shadow:var(--shadow)
+    }
+    .poster{aspect-ratio:4/3;display:block;border-radius:12px;background:#0a0f16;border:1px dashed rgba(255,255,255,.18);color:var(--muted);display:grid;place-items:center}
+    section{padding:48px 0}
+    h2{font-size:clamp(22px, 3.2vw, 34px);margin:0 0 18px}
+    h3{font-size:clamp(18px, 2.5vw, 24px);margin:14px 0}
+    p{margin:10px 0;color:#cfe3f7}
+    .grid{display:grid;gap:18px}
+    .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#0e1824;border:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:.9rem}
+    ul{margin:8px 0 0 0;padding:0 0 0 18px}
+    li{margin:6px 0}
+    .feature{padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#0d141e}
+    .taglist{display:flex;flex-wrap:wrap;gap:8px}
+    details{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;background:#0d141e}
+    summary{cursor:pointer;font-weight:700}
+    .foot{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted);font-size:.95rem}
+    .inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .accent{color:var(--accent)}
+    @media (max-width:900px){
+      .hero-wrap{grid-template-columns:1fr}
+      .cols-2{grid-template-columns:1fr}
+      .cols-3{grid-template-columns:1fr}
+    }
+
+    /* Advanced polish */
+    .gradient-text{background:linear-gradient(90deg,var(--text), color-mix(in oklab, var(--accent) 65%, var(--text)));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .card{transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease}
+    .card:hover{transform:translateY(-2px);border-color:color-mix(in oklab, var(--accent-2) 35%, rgba(255,255,255,.12));box-shadow:0 18px 40px rgba(0,0,0,.45)}
+    .btn{position:relative;isolation:isolate}
+    .btn::after{content:"";position:absolute;inset:-2px;border-radius:14px;background:linear-gradient(120deg,var(--accent),var(--accent-2));filter:blur(12px);opacity:.25;z-index:-1;transition:opacity .3s ease}
+    .btn:hover::after{opacity:.4}
+    .pill{transition:transform .25s ease, border-color .25s ease}
+    .pill:hover{transform:translateY(-1px);border-color:color-mix(in oklab, var(--accent) 30%, rgba(255,255,255,.18))}
+
+    /* Tools & Insights world-class styling */
+    .tool-card{background: linear-gradient(135deg, #0f1520 80%, var(--accent) 8%);box-shadow: 0 8px 32px rgba(82,225,193,.08);border: 1.5px solid var(--accent);position:relative;overflow:hidden}
+    .insight-card{background: linear-gradient(135deg, #0f1520 80%, var(--accent-2) 8%);box-shadow: 0 8px 32px rgba(78,162,255,.08);border: 1.5px solid var(--accent-2);position:relative;overflow:hidden}
+    .tool-pill{background: linear-gradient(90deg,var(--accent) 60%,var(--accent-2) 100%);color: #081115;font-weight: 600;border: none;box-shadow: 0 2px 8px rgba(82,225,193,.12)}
+    .tool-bg{position:absolute;right:-40px;bottom:-40px;width:140px;height:140px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.18;pointer-events:none}
+    .insight-bg{position:absolute;left:-40px;top:-40px;width:140px;height:140px;background:radial-gradient(circle,var(--accent-2) 0%,transparent 70%);opacity:.18;pointer-events:none}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.is-visible{opacity:1;transform:none}
+    @media (prefers-reduced-motion: reduce){
+      .card,.pill,.btn::after,.reveal{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <!-- Replace with your logo -->
+        <img src="assets/logo.png" alt="Momento Digital Studios logo" />
+        <span>Momento Digital Studios</span>
+      </div>
+      <nav class="inline">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#insights">Insights</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" href="mailto:hello@momento.example">Get a demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div>
+        <span class="kicker">MomentoCam &amp; MemoryVerse</span>
+        <h1 class="title gradient-text">Feelings Frozen in a Frame</h1>
+        <p class="lead">
+          We turn every guest into a storyteller with a <b>QR-based digital disposable camera</b>.
+          No apps, no pressure—just candid, authentic memories. After your event, we curate
+          guest captures into organized albums and cinematic films.
+        </p>
+        <div class="inline" style="margin-top:16px">
+          <a class="btn" href="#services">Explore Services</a>
+          <span class="pill">New-age media startup</span>
+          <span class="pill">Candid first</span>
+        </div>
+      </div>
+      <div class="card" style="padding:18px">
+        <!-- Replace with your poster/hero image -->
+        <figure class="poster">Poster / hero image (assets/poster.jpg)</figure>
+        <div style="padding:10px 6px 0">
+          <div class="inline">
+            <span class="pill">QR Cameras</span>
+            <span class="pill">Albums</span>
+            <span class="pill">Films</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container grid cols-2">
+      <div>
+        <h2>About Us</h2>
+        <p>Momento Digital Studios is a new-age media startup redefining how we capture celebrations.</p>
+        <p>
+          Through a <b>QR-based digital disposable camera</b>, every guest becomes a storyteller.
+          No apps and no formal photography stress—just authentic, candid moments. After the event,
+          we curate guest captures into <b>organized albums</b> and <b>cinematic films</b>, preserving
+          memories that last a lifetime.
+        </p>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3>Target Audience</h3>
+        <ul>
+          <li>Functions seeking raw, aesthetic documentation</li>
+          <li>Event planners and organizers</li>
+          <li>Corporate event organizers</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2>Our Services</h2>
+
+      <div class="grid cols-2">
+        <article class="card" style="padding:18px">
+          <h3>1) Emotions as a Service (EaaS)</h3>
+          <p>A platform that analyzes photos, videos, and audio to detect, highlight, and organize
+             <b>emotion-rich memories</b> from events.</p>
+          <div class="grid cols-2">
+            <div class="feature">
+              <strong>Emotion Recognition Engine</strong>
+              <p class="muted">Surface moments that matter.</p>
+            </div>
+            <div class="feature">
+              <strong>Dynamic Emotion Timeline</strong>
+              <p class="muted">See how the event felt, moment by moment.</p>
+            </div>
+            <div class="feature">
+              <strong>Emotion Tags</strong>
+              <p class="muted">Search by laughter, joy, awe, and more.</p>
+            </div>
+            <div class="feature">
+              <strong>Guest/Employee Emotion Profiles</strong>
+              <p class="muted">Celebrate every unique journey.</p>
+            </div>
+            <div class="feature">
+              <strong>Event Emotion Metrics Dashboard</strong>
+              <p class="muted">Insights for organizers and teams.</p>
+            </div>
+            <div class="feature">
+              <strong>Personalized Reels &amp; Recaps</strong>
+              <p class="muted">Shareable highlights in seconds.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" style="padding:18px">
+          <h3>2) MemoryVerse Portal &amp; MomentoCam</h3>
+          <p>An interactive, web-based memory hub for events and corporate gatherings—empowering
+             guests and teams to collaboratively capture, co-create, and relive experiences.</p>
+          <ul>
+            <li><b>Personalized Event Portal</b></li>
+            <li><b>Crowdsourced Storytelling</b></li>
+            <li><b>Live Engagement Tools</b></li>
+            <li><b>Security &amp; Privacy</b></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Products -->
+  <section id="products">
+    <div class="container">
+      <h2>Signature Products</h2>
+      <div class="grid cols-2">
+        <article class="card" style="padding:18px">
+          <h3>1) Interactive Memory Books</h3>
+          <ul>
+            <li>Premium print design with <b>embedded QR codes or NFC chips</b></li>
+            <li>Linked multimedia content</li>
+            <li>Perfect for gifts, milestones, and archiving</li>
+          </ul>
+          <h4 style="margin-top:14px">Key Features</h4>
+          <ul>
+            <li>Tailored layouts per department/guest group</li>
+            <li>Emotion-tagged pages (“Team Triumphs,” “Heartfelt Toasts”)</li>
+            <li>Optional custom packaging with company or event branding</li>
+          </ul>
+        </article>
+
+        <article class="card" style="padding:18px">
+          <h3>2) Corporate Cultural Films</h3>
+          <ul>
+            <li>Short, documentary-style company films</li>
+            <li>Mix of pro footage, user submissions, and AI highlights</li>
+            <li>Celebrates culture, milestones, and team stories</li>
+            <li>Perfect for internal pride, branding, and hiring</li>
+          </ul>
+          <h4 style="margin-top:14px">Key Features</h4>
+          <ul>
+            <li>Authentic, documentary-style storytelling</li>
+            <li>Dynamic montages &amp; emotion overlays</li>
+            <li>Custom enhancements &amp; segmented edits</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section id="tools" class="reveal">
+    <div class="container grid cols-2">
+      <div class="card tool-card" style="padding:24px">
+        <h2>
+          <span style="vertical-align:middle; margin-right:8px;">
+            <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4bb.svg" alt="Tools" style="height:24px;width:24px;">
+          </span>
+          Digital Tools Used
+        </h2>
+        <div class="taglist" style="margin-top:12px">
+          <span class="pill tool-pill">Canva</span>
+          <span class="pill tool-pill">Adobe Photoshop</span>
+          <span class="pill tool-pill">Lightroom</span>
+          <span class="pill tool-pill">CapCut</span>
+          <span class="pill tool-pill">VN</span>
+          <span class="pill tool-pill">PicsArt</span>
+          <span class="pill tool-pill">Looka.com</span>
+        </div>
+        <div class="tool-bg"></div>
+      </div>
+      <div class="card insight-card" style="padding:24px">
+        <h2>
+          <span style="vertical-align:middle; margin-right:8px;">
+            <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4ca.svg" alt="Insights" style="height:24px;width:24px;">
+          </span>
+          Social Media Insights
+        </h2>
+        <p class="muted" style="font-size:1.05rem; margin-top:16px;">
+          <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;">
+            Coming soon
+          </span>
+          — performance snapshots and campaign learnings.
+        </p>
+        <div class="insight-bg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Insight -->
+  <section id="insights">
+    <div class="container grid cols-3">
+      <article class="card" style="padding:18px">
+        <h3>Digital Storytelling Demand</h3>
+        <p>Global market projected to reach <b>$851M by 2030</b>; strong investment in immersive, personalized media.</p>
+      </article>
+      <article class="card" style="padding:18px">
+        <h3>Hyper-Personalization</h3>
+        <p>Companies seek emotionally resonant, customized content over generic media.</p>
+      </article>
+      <article class="card" style="padding:18px">
+        <h3>Social &amp; Video First</h3>
+        <p>Short-form video and social storytelling drive higher engagement and revenue.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ / User Feedback -->
+  <section id="faq">
+    <div class="container">
+      <h2>User Feedback (FAQ)</h2>
+      <div class="grid">
+        <details open class="card">
+          <summary>Where are images stored? Will it take up my storage?</summary>
+          <div style="padding-top:8px">
+            Cloud-based storage — free up to a standard 50&nbsp;GB, with capacity increasing by package.
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Will AI erase the human touch?</summary>
+          <div style="padding-top:8px">
+            Photos are edited by our professional team. AI is used only to organize and classify photos based on our inputs.
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Scared about shaky photos?</summary>
+          <div style="padding-top:8px">
+            We improved our in-built camera with HD photos, clear grid lines for stability and focus, and enhanced zoom.
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>How are you different from an event management company?</summary>
+          <div style="padding-top:8px">
+            We focus on <b>curation</b>—patterns, montages, and edits. Master of one, not an event management company.
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Why was AR removed?</summary>
+          <div style="padding-top:8px">
+            AR was removed across documents as it does not align with our current model.
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Poster changes?</summary>
+          <div style="padding-top:8px">
+            We simplified the poster by removing the “Our Services” block and event-specific mentions to broaden scope.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reflection -->
+  <section id="reflection">
+    <div class="container grid cols-3">
+      <div class="card" style="padding:18px">
+        <h3>Reflection on Growth</h3>
+        <ul>
+          <li>Value of real-time user feedback</li>
+          <li>Approach open to learning &amp; iteration</li>
+          <li>Improved focus and precision in the working model</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3>Companies Like Ours?</h3>
+        <ul>
+          <li>POV – Disposable Camera Events (limited shots)</li>
+          <li>Disposable Camera App (albums as outcome)</li>
+          <li>Lense – Disposable Event Camera (no instant saves; manual download)</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3>Brand Elements</h3>
+        <p>Add your <b>Logo</b> and <b>Poster</b> assets here:</p>
+        <ul>
+          <li><code>assets/logo.png</code></li>
+          <li><code>assets/poster.jpg</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="foot">
+    <div class="container inline" style="justify-content:space-between">
+      <div>&copy; <span id="year"></span> Momento Digital Studios. All rights reserved.</div>
+      <div class="inline">
+        <a href="#about">About</a>
+        <span>·</span>
+        <a href="#services">Services</a>
+        <span>·</span>
+        <a href="#products">Products</a>
+        <span>·</span>
+        <a href="mailto:hello@momento.example">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    (function(){
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || !els.length) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        })
+      },{threshold:.12});
+      els.forEach(el=>io.observe(el));
+    })();
+  </script>
+</body>
+</html>
+
